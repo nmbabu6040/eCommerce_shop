@@ -1,0 +1,295 @@
+/* ===== MyShop Custom Theme ===== */
+
+:root {
+    --color-bg: #faf8f5;
+    --color-ink: #1a1a2e;
+    --color-accent: #c1440e;
+    --color-accent-dark: #9a360b;
+    --color-green: #2d6a4f;
+    --color-muted: #8b8680;
+    --color-border: #e8e3dc;
+    --font-display: "Poppins", sans-serif;
+    --font-body: "Inter", sans-serif;
+}
+
+body {
+    background: var(--color-bg);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.navbar-brand {
+    font-family: var(--font-display);
+    font-weight: 700;
+    color: var(--color-ink);
+}
+
+a {
+    color: var(--color-accent);
+}
+a:hover {
+    color: var(--color-accent-dark);
+}
+
+/* ===== Navbar ===== */
+.navbar {
+    background: var(--color-ink) !important;
+    padding-top: 0.9rem;
+    padding-bottom: 0.9rem;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+}
+.navbar-brand {
+    font-size: 1.5rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: #fff !important;
+}
+.navbar .nav-link {
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.85) !important;
+}
+.navbar .nav-link:hover {
+    color: #fff !important;
+}
+.navbar .btn-outline-light {
+    border-color: rgba(255, 255, 255, 0.3);
+    font-weight: 500;
+}
+.navbar .btn-outline-light:hover {
+    background: var(--color-accent);
+    border-color: var(--color-accent);
+}
+.navbar .btn-light {
+    background: var(--color-accent);
+    border-color: var(--color-accent);
+    color: #fff;
+    font-weight: 600;
+}
+.navbar .btn-light:hover {
+    background: var(--color-accent-dark);
+    border-color: var(--color-accent-dark);
+    color: #fff;
+}
+
+/* ===== Buttons ===== */
+.btn-primary {
+    background: var(--color-accent);
+    border-color: var(--color-accent);
+    font-weight: 600;
+    border-radius: 6px;
+}
+.btn-primary:hover,
+.btn-primary:focus {
+    background: var(--color-accent-dark);
+    border-color: var(--color-accent-dark);
+}
+.btn-success {
+    background: var(--color-green);
+    border-color: var(--color-green);
+    font-weight: 600;
+    border-radius: 6px;
+}
+.btn-success:hover {
+    background: #234f3b;
+    border-color: #234f3b;
+}
+.btn-outline-primary {
+    color: var(--color-accent);
+    border-color: var(--color-accent);
+    font-weight: 500;
+}
+.btn-outline-primary:hover {
+    background: var(--color-accent);
+    border-color: var(--color-accent);
+}
+
+/* ===== Hero Banner ===== */
+.hero-banner {
+    background: linear-gradient(135deg, var(--color-ink) 0%, #2e2e4e 100%);
+    color: #fff;
+    border-radius: 16px;
+    padding: 4rem 3rem;
+    position: relative;
+    overflow: hidden;
+}
+.hero-banner::before {
+    content: "";
+    position: absolute;
+    top: -60px;
+    right: -60px;
+    width: 260px;
+    height: 260px;
+    background: var(--color-accent);
+    border-radius: 50%;
+    opacity: 0.25;
+}
+.hero-banner h1 {
+    color: #fff;
+    font-size: 2.75rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+}
+.hero-banner p {
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 1.1rem;
+}
+.hero-banner .btn-light {
+    background: var(--color-accent);
+    border: none;
+    color: #fff;
+    font-weight: 600;
+    padding: 0.65rem 1.75rem;
+    border-radius: 8px;
+}
+.hero-banner .btn-light:hover {
+    background: var(--color-accent-dark);
+}
+
+/* ===== Section Titles ===== */
+.section-title {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.4rem;
+    position: relative;
+    padding-left: 14px;
+    margin-bottom: 1.5rem;
+}
+.section-title::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 4px;
+    bottom: 4px;
+    width: 4px;
+    background: var(--color-accent);
+    border-radius: 2px;
+}
+
+/* ===== Category Cards ===== */
+.category-card {
+    border: 1px solid var(--color-border);
+    border-radius: 10px;
+    transition: all 0.2s ease;
+    text-align: center;
+}
+.category-card:hover {
+    border-color: var(--color-accent);
+    transform: translateY(-3px);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.06);
+}
+
+/* ===== Product Card (signature element) ===== */
+.product-card {
+    border: 1px solid var(--color-border);
+    border-radius: 12px;
+    overflow: hidden;
+    transition: all 0.25s ease;
+    background: #fff;
+}
+.product-card:hover {
+    box-shadow: 0 12px 28px rgba(26, 26, 46, 0.1);
+    transform: translateY(-4px);
+    border-color: transparent;
+}
+.product-card .card-img-wrap {
+    overflow: hidden;
+    position: relative;
+}
+.product-card img.card-img-top {
+    transition: transform 0.4s ease;
+    height: 220px;
+    object-fit: cover;
+}
+.product-card:hover img.card-img-top {
+    transform: scale(1.06);
+}
+.product-card .card-title a {
+    color: var(--color-ink);
+    font-weight: 600;
+    font-size: 0.95rem;
+}
+.product-card .price-pill {
+    display: inline-block;
+    background: rgba(193, 68, 14, 0.08);
+    color: var(--color-accent);
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 0.95rem;
+}
+.product-card .price-pill .old-price {
+    color: var(--color-muted);
+    text-decoration: line-through;
+    font-weight: 400;
+    font-size: 0.8rem;
+    margin-right: 4px;
+}
+.product-card .btn-primary {
+    border-radius: 8px;
+}
+.product-card .wishlist-btn,
+.product-card .compare-btn {
+    width: 34px;
+    height: 34px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.9);
+    border: none;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+}
+
+/* ===== Badges ===== */
+.badge.bg-info {
+    background: var(--color-green) !important;
+    font-weight: 500;
+}
+.badge.bg-success {
+    background: var(--color-green) !important;
+}
+.badge.bg-danger {
+    background: var(--color-accent) !important;
+}
+
+/* ===== Footer ===== */
+footer {
+    background: var(--color-ink) !important;
+    padding: 2.5rem 0 !important;
+}
+footer p {
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 0.9rem;
+}
+
+/* ===== Cards general ===== */
+.card {
+    border-radius: 10px;
+    border-color: var(--color-border);
+}
+
+/* ===== Star ratings ===== */
+.text-warning i.bi-star-fill,
+.text-warning i.bi-star {
+    font-size: 0.85rem;
+}
+.navbar .dropdown-menu {
+    border: none;
+    border-radius: 10px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+    margin-top: 8px;
+}
+.navbar .dropdown-item:hover {
+    background: rgba(193, 68, 14, 0.08);
+    color: var(--color-accent);
+}
+.navbar .dropdown-item {
+    font-size: 0.9rem;
+    padding: 0.5rem 1rem;
+}
