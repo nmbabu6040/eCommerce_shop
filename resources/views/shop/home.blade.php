@@ -1,8 +1,9 @@
 @extends('layouts.shop')
-@section('title', 'Home')
+@section('title', \App\Models\Setting::get('site_name', 'MyShop'))
+@section('meta_description', \App\Models\Setting::get('tagline', 'Shop the best products online at great prices.'))
 
 @section('content')
-    <div class="hero-banner mb-5">
+    {{-- <div class="hero-banner mb-5">
         <div class="row align-items-center">
             <div class="col-md-8">
                 <h1>Style That Speaks For You</h1>
@@ -11,13 +12,56 @@
                 <a href="{{ route('products.index') }}" class="btn btn-light btn-lg">Shop Now</a>
             </div>
         </div>
-    </div>
+    </div> --}}
+
+    @if ($banners->isNotEmpty())
+        <div id="heroCarousel" class="carousel slide mb-5" data-bs-ride="carousel">
+            <div class="carousel-inner rounded" style="border-radius: 16px; overflow: hidden;">
+                @foreach ($banners as $index => $banner)
+                    <div class="carousel-item {{ $index === 0 ? 'active' : '' }}">
+                        <img src="{{ asset('storage/' . $banner->image) }}" class="d-block w-100"
+                            style="height: 400px; object-fit: cover;">
+                        <div class="carousel-caption d-none d-md-block text-start"
+                            style="left: 5%; bottom: auto; top: 50%; transform: translateY(-50%); max-width: 500px;">
+                            <h1 class="fw-bold">{{ $banner->title }}</h1>
+                            @if ($banner->subtitle)
+                                <p class="fs-5">{{ $banner->subtitle }}</p>
+                            @endif
+                            @if ($banner->button_text && $banner->button_url)
+                                <a href="{{ $banner->button_url }}"
+                                    class="btn btn-light btn-lg">{{ $banner->button_text }}</a>
+                            @endif
+                        </div>
+                    </div>
+                @endforeach
+            </div>
+            @if ($banners->count() > 1)
+                <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
+                    <span class="carousel-control-prev-icon"></span>
+                </button>
+                <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
+                    <span class="carousel-control-next-icon"></span>
+                </button>
+            @endif
+        </div>
+    @else
+        <div class="hero-banner mb-5">
+            <div class="row align-items-center">
+                <div class="col-md-8">
+                    <h1>Style That Speaks For You</h1>
+                    <p>Discover the latest collection at prices you'll love.</p>
+                    <a href="{{ route('products.index') }}" class="btn btn-light btn-lg">Shop Now</a>
+                </div>
+            </div>
+        </div>
+    @endif
 
     <h3 class="mb-3 section-title">Shop by Category</h3>
     <div class="row mb-5">
         @foreach ($categories as $category)
             <div class="col-md-2 col-4 mb-3">
-                <a href="{{ route('products.index', ['category' => $category->id]) }}" class="text-decoration-none text-dark">
+                <a href="{{ route('products.index', ['category' => $category->id]) }}"
+                    class="text-decoration-none text-dark">
                     <div class="card category-card h-100">
                         @if ($category->image)
                             <img src="{{ asset('storage/' . $category->image) }}" class="card-img-top"

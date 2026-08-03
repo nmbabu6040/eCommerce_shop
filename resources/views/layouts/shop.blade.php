@@ -4,16 +4,36 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>@yield('title', \App\Models\Setting::get('site_name', 'MyShop'))</title>
+
+    <title>@yield('title', \App\Models\Setting::get('site_name', 'MyShop')) — {{ \App\Models\Setting::get('tagline', 'Online Shopping') }}</title>
+    <meta name="description" content="@yield('meta_description', \App\Models\Setting::get('tagline', 'Shop the best products online.'))">
+    <meta name="keywords" content="@yield('meta_keywords', 'online shop, ecommerce, buy online')">
+    <link rel="canonical" href="{{ url()->current() }}">
+
+    <!-- Open Graph (Facebook/WhatsApp share preview) -->
+    <meta property="og:title" content="@yield('og_title', \App\Models\Setting::get('site_name', 'MyShop'))">
+    <meta property="og:description" content="@yield('meta_description', \App\Models\Setting::get('tagline', ''))">
+    <meta property="og:image" content="@yield('og_image', \App\Models\Setting::get('header_logo') ? asset('storage/' . \App\Models\Setting::get('header_logo')) : '')">
+    <meta property="og:url" content="{{ url()->current() }}">
+    <meta property="og:type" content="website">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="@yield('og_title', \App\Models\Setting::get('site_name', 'MyShop'))">
+    <meta name="twitter:description" content="@yield('meta_description', \App\Models\Setting::get('tagline', ''))">
+
     @if (\App\Models\Setting::get('favicon'))
         <link rel="icon" href="{{ asset('storage/' . \App\Models\Setting::get('favicon')) }}">
     @endif
+
     <link
         href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap"
         rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
     <link rel="stylesheet" href="{{ asset('css/shop-theme.css') }}">
+
+    @yield('schema')
 </head>
 
 <body>
@@ -85,7 +105,8 @@
                                     <li>
                                         <hr class="dropdown-divider">
                                     </li>
-                                    <li><a class="dropdown-item" href="{{ route('admin.dashboard') }}">Admin Panel</a></li>
+                                    <li><a class="dropdown-item" href="{{ route('admin.dashboard') }}">Admin Panel</a>
+                                    </li>
                                 @endif
                                 <li>
                                     <hr class="dropdown-divider">
@@ -176,7 +197,26 @@
                     </div>
                 @endforeach
 
-                <div class="col-md-4 mb-4">
+                <div class="col-md-3 col-6 mb-4">
+                    <h6 class="text-white text-uppercase small fw-bold mb-3">Newsletter</h6>
+                    <p class="text-white-50 small">Subscribe to get updates on new arrivals and offers.</p>
+
+                    @if (session('success'))
+                        <p class="text-success small">{{ session('success') }}</p>
+                    @endif
+                    @if (session('error'))
+                        <p class="text-warning small">{{ session('error') }}</p>
+                    @endif
+
+                    <form action="{{ route('subscribe') }}" method="POST" class="d-flex gap-1">
+                        @csrf
+                        <input type="email" name="email" class="form-control form-control-sm"
+                            placeholder="Your email" required>
+                        <button class="btn btn-sm btn-primary">Join</button>
+                    </form>
+                </div>
+
+                <div class="col-md-3 mb-4">
                     <h6 class="text-white text-uppercase small fw-bold mb-3">Contact</h6>
                     @if (\App\Models\Setting::get('contact_email'))
                         <p class="text-white-50 small mb-1"><i class="bi bi-envelope"></i>

@@ -18,6 +18,7 @@ class ShopController extends Controller
             ->get();
 
         $categories = Category::where('is_active', true)->withCount('products')->get(); // take(6) mucho felo
+        $banners = \App\Models\Banner::where('is_active', true)->orderBy('sort_order')->get();
 
         $latestProducts = Product::with(['category', 'reviews'])
             ->where('is_active', true)
@@ -56,7 +57,8 @@ class ShopController extends Controller
             'latestProducts',
             'trendingProducts',
             'bestSellingProducts',
-            'bestDealProducts'
+            'bestDealProducts',
+            'banners'
         ));
     }
     public function productList(Request $request)

@@ -1,5 +1,43 @@
 @extends('layouts.shop')
+
 @section('title', $product->name)
+@section('meta_description', Str::limit(strip_tags($product->short_description ?? $product->description), 155))
+@section('meta_keywords', $product->name . ', ' . $product->category->name . ($product->brand ? ', ' .
+    $product->brand->name : ''))
+@section('og_title', $product->name)
+@section('og_image', asset('storage/' . $product->thumbnail))
+
+@section('schema')
+    <script type="application/ld+json">
+{
+    "@@context": "https://schema.org/",
+    "@@type": "Product",
+    "name": {!! json_encode($product->name) !!},
+    "image": "{{ asset('storage/' . $product->thumbnail) }}",
+    "description": {!! json_encode(strip_tags($product->short_description ?? '')) !!},
+    @if ($product->brand)
+    "brand": {
+        "@@type": "Brand",
+        "name": {!! json_encode($product->brand->name) !!}
+    },
+    @endif
+    "offers": {
+        "@@type": "Offer",
+        "url": "{{ url()->current() }}",
+        "priceCurrency": "BDT",
+        "price": "{{ $product->discount_price ?? $product->price }}",
+        "availability": "{{ $product->stock > 0 ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock' }}"
+    }
+    @if ($product->reviews->count() > 0)
+    ,"aggregateRating": {
+        "@@type": "AggregateRating",
+        "ratingValue": "{{ number_format($product->average_rating, 1) }}",
+        "reviewCount": "{{ $product->reviews->count() }}"
+    }
+    @endif
+}
+</script>
+@endsection
 
 @section('content')
     <div class="row">

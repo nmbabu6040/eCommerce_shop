@@ -21,6 +21,7 @@ class User extends Authenticatable
     protected $fillable = [
         'name',
         'email',
+        'admin_role_id',
         'password',
         'phone',
         'role',
@@ -74,5 +75,19 @@ class User extends Authenticatable
     public function wishlist()
     {
         return $this->hasMany(Wishlist::class);
+    }
+
+    public function adminRole()
+    {
+        return $this->belongsTo(AdminRole::class);
+    }
+
+    public function hasPermission($slug)
+    {
+        if ($this->role !== 'admin' || !$this->adminRole) {
+            return false;
+        }
+
+        return $this->adminRole->hasPermission($slug);
     }
 }

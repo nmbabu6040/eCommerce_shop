@@ -76,6 +76,8 @@ class DashboardController extends Controller
             ->take(5)
             ->get();
 
+        $totalSubscribers = \App\Models\Subscriber::where('is_active', true)->count();
+
         return view('admin.dashboard', compact(
             'totalSales',
             'totalOrders',
@@ -94,7 +96,8 @@ class DashboardController extends Controller
             'salesChart',
             'statusBreakdown',
             'paymentBreakdown',
-            'topProducts'
+            'topProducts',
+            'totalSubscribers'
         ));
     }
 }

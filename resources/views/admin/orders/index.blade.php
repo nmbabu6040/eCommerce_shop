@@ -18,6 +18,29 @@
         <button class="btn btn-primary">Filter</button>
     </form>
 
+    <div class="card p-3 mb-3">
+        <h6>Export Report</h6>
+        <form action="{{ route('admin.orders.export') }}" method="GET" class="d-flex gap-2 align-items-end flex-wrap">
+            <div>
+                <label class="form-label small mb-1">Start Date</label>
+                <input type="date" name="start_date" class="form-control form-control-sm">
+            </div>
+            <div>
+                <label class="form-label small mb-1">End Date</label>
+                <input type="date" name="end_date" class="form-control form-control-sm">
+            </div>
+            <div>
+                <label class="form-label small mb-1">Format</label>
+                <select name="format" class="form-control form-control-sm">
+                    <option value="xlsx">Excel (.xlsx)</option>
+                    <option value="csv">CSV (.csv)</option>
+                    <option value="pdf">PDF</option>
+                </select>
+            </div>
+            <button class="btn btn-success btn-sm"><i class="bi bi-download"></i> Export</button>
+        </form>
+    </div>
+
     <table class="table table-bordered bg-white">
         <thead>
             <tr>

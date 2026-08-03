@@ -70,7 +70,7 @@
 
     <!-- Alerts -->
     <div class="row mb-4">
-        <div class="col-md-4 mb-2">
+        <div class="col-md-3 mb-2">
             <div class="stat-card stat-indigo py-3">
                 <div class="d-flex justify-content-between align-items-center">
                     <span><i class="bi bi-clock-history"></i> Pending Orders</span>
@@ -78,7 +78,7 @@
                 </div>
             </div>
         </div>
-        <div class="col-md-4 mb-2">
+        <div class="col-md-3 mb-2">
             <div class="stat-card stat-amber py-3">
                 <div class="d-flex justify-content-between align-items-center">
                     <span><i class="bi bi-exclamation-triangle"></i> Low Stock</span>
@@ -86,13 +86,23 @@
                 </div>
             </div>
         </div>
-        <div class="col-md-4 mb-2">
+        <div class="col-md-3 mb-2">
             <div class="stat-card stat-pink py-3">
                 <div class="d-flex justify-content-between align-items-center">
                     <span><i class="bi bi-x-circle"></i> Out of Stock</span>
                     <h4 class="mb-0">{{ $outOfStockProducts->count() }}</h4>
                 </div>
             </div>
+        </div>
+        <div class="col-md-3 mb-2">
+            <a href="{{ route('admin.subscribers.index') }}" class="text-decoration-none">
+                <div class="stat-card stat-green py-3">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <span><i class="bi bi-envelope-paper"></i> Subscribers</span>
+                        <h4 class="mb-0">{{ $totalSubscribers }}</h4>
+                    </div>
+                </div>
+            </a>
         </div>
     </div>
 

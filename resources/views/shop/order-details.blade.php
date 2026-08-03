@@ -51,6 +51,48 @@
                         {{ $order->address->address_line }}, {{ $order->address->city }}
                     </p>
                 @endif
+
+
+                @if ($order->status === 'delivered')
+                    <div class="card p-4 mt-3">
+                        @if ($order->returnRequest)
+                            <h5>Return/Refund Request</h5>
+                            <p><strong>Type:</strong> {{ ucfirst($order->returnRequest->type) }}</p>
+                            <p><strong>Reason:</strong> {{ $order->returnRequest->reason }}</p>
+                            <p><strong>Status:</strong>
+                                <span
+                                    class="badge bg-{{ $order->returnRequest->status === 'approved' ? 'success' : ($order->returnRequest->status === 'rejected' ? 'danger' : 'secondary') }}">
+                                    {{ ucfirst($order->returnRequest->status) }}
+                                </span>
+                            </p>
+                            @if ($order->returnRequest->admin_note)
+                                <p><strong>Admin Note:</strong> {{ $order->returnRequest->admin_note }}</p>
+                            @endif
+                        @else
+                            <h5>Need to return this order?</h5>
+                            @if (session('error'))
+                                <div class="alert alert-danger">{{ session('error') }}</div>
+                            @endif
+                            <form action="{{ route('orders.return-request', $order) }}" method="POST">
+                                @csrf
+                                <div class="mb-3">
+                                    <label class="form-label">Request Type</label>
+                                    <select name="type" class="form-control" required>
+                                        <option value="refund">Refund</option>
+                                        <option value="return">Return</option>
+                                        <option value="exchange">Exchange</option>
+                                    </select>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Reason</label>
+                                    <textarea name="reason" class="form-control" rows="3"
+                                        placeholder="Please explain why you want to return/refund this order (min 10 characters)" required></textarea>
+                                </div>
+                                <button class="btn btn-warning">Submit Request</button>
+                            </form>
+                        @endif
+                    </div>
+                @endif
             </div>
         </div>
     </div>

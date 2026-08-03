@@ -11,6 +11,9 @@ use App\Http\Controllers\AddressController;
 use App\Http\Controllers\ReviewController;
 use App\Http\Controllers\WishlistController;
 use App\Http\Controllers\CompareController;
+use App\Http\Controllers\SubscriberController;
+use App\Http\Controllers\ReturnRequestController;
+use App\Http\Controllers\SitemapController;
 use App\Http\Controllers\Admin\SettingController;
 use App\Http\Controllers\Admin\CustomerController;
 use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
@@ -21,6 +24,12 @@ use App\Http\Controllers\Admin\TagController;
 use App\Http\Controllers\Admin\CouponController;
 use App\Http\Controllers\Admin\BrandController;
 use App\Http\Controllers\Admin\FooterLinkController;
+use App\Http\Controllers\Admin\ReviewController as AdminReviewController;
+use App\Http\Controllers\Admin\AdminRoleController;
+use App\Http\Controllers\Admin\AdminUserController;
+use App\Http\Controllers\Admin\BannerController;
+use App\Http\Controllers\Admin\SubscriberController as AdminSubscriberController;
+use App\Http\Controllers\Admin\ReturnRequestController as AdminReturnRequestController;
 
 Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
@@ -43,6 +52,13 @@ Route::middleware('auth')->group(function () {
 Route::get('/', [ShopController::class, 'home'])->name('home');
 Route::get('/products', [ShopController::class, 'productList'])->name('products.index');
 Route::get('/products/{slug}', [ShopController::class, 'productDetails'])->name('products.show');
+
+
+Route::post('/subscribe', [SubscriberController::class, 'store'])->name('subscribe');
+
+Route::post('/orders/{order}/return-request', [ReturnRequestController::class, 'store'])->name('orders.return-request');
+
+Route::get('/sitemap.xml', [SitemapController::class, 'index'])->name('sitemap');
 
 // --- Cart (Public) ---
 Route::get('/cart', [CartController::class, 'index'])->name('cart.index');
@@ -93,6 +109,8 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
     Route::resource('products', ProductController::class);
     Route::resource('categories', CategoryController::class);
     Route::get('orders', [OrderController::class, 'index'])->name('orders.index');
+
+    Route::get('orders-export', [OrderController::class, 'export'])->name('orders.export');
     Route::get('orders/{order}', [OrderController::class, 'show'])->name('orders.show');
     Route::patch('orders/{order}/status', [OrderController::class, 'updateStatus'])->name('orders.update-status');
     Route::patch('orders/{order}/mark-paid', [OrderController::class, 'markAsPaid'])->name('orders.mark-paid');
@@ -107,6 +125,29 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
 
     Route::post('footer-links', [FooterLinkController::class, 'store'])->name('footer-links.store');
     Route::delete('footer-links/{footerLink}', [FooterLinkController::class, 'destroy'])->name('footer-links.destroy');
+
+    Route::get('reviews', [AdminReviewController::class, 'index'])->name('reviews.index');
+    Route::delete('reviews/{review}', [AdminReviewController::class, 'destroy'])->name('reviews.destroy');
+
+    Route::middleware('permission:manage_roles')->group(function () {
+        Route::resource('roles', AdminRoleController::class);
+    });
+
+    Route::middleware('permission:manage_admins')->group(function () {
+        Route::resource('admin-users', AdminUserController::class)->parameters(['admin-users' => 'adminUser']);
+    });
+
+    Route::resource('banners', BannerController::class);
+
+
+    Route::get('subscribers', [AdminSubscriberController::class, 'index'])->name('subscribers.index');
+    Route::get('subscribers-export', [AdminSubscriberController::class, 'export'])->name('subscribers.export');
+    Route::delete('subscribers/{subscriber}', [AdminSubscriberController::class, 'destroy'])->name('subscribers.destroy');
+
+
+    Route::get('return-requests', [AdminReturnRequestController::class, 'index'])->name('return-requests.index');
+    Route::get('return-requests/{returnRequest}', [AdminReturnRequestController::class, 'show'])->name('return-requests.show');
+    Route::patch('return-requests/{returnRequest}', [AdminReturnRequestController::class, 'update'])->name('return-requests.update');
 });
 
 require __DIR__ . '/auth.php';

@@ -34,9 +34,9 @@
         </div>
     </nav>
 
-    <div class="container-fluid">
+    <div class="container-fluid" style="padding-top: 64px;">
         <div class="row">
-            <div class="col-md-2 bg-white border-end vh-100 p-3">
+            <div class="col-md-2 bg-white border-end admin-sidebar-fixed p-3">
                 <ul class="nav flex-column">
                     <li class="nav-item mb-2">
                         <a href="{{ route('admin.dashboard') }}"
@@ -92,15 +92,66 @@
                     </li>
 
                     <li class="nav-item mb-2">
+                        <a href="{{ route('admin.reviews.index') }}"
+                            class="nav-link {{ request()->routeIs('admin.reviews.*') ? 'fw-bold text-primary' : 'text-dark' }}">
+                            <i class="bi bi-star"></i> Reviews
+                        </a>
+                    </li>
+
+                    <li class="nav-item mb-2">
                         <a href="{{ route('admin.settings.index') }}"
                             class="nav-link {{ request()->routeIs('admin.settings.*') ? 'fw-bold text-primary' : 'text-dark' }}">
                             <i class="bi bi-gear"></i> Settings
                         </a>
                     </li>
+
+                    <li class="nav-item mb-2">
+                        <a href="{{ route('admin.banners.index') }}"
+                            class="nav-link {{ request()->routeIs('admin.banners.*') ? 'fw-bold text-primary' : 'text-dark' }}">
+                            <i class="bi bi-images"></i> Banners
+                        </a>
+                    </li>
+
+                    <li class="nav-item mb-2">
+                        <a href="{{ route('admin.return-requests.index') }}"
+                            class="nav-link {{ request()->routeIs('admin.return-requests.*') ? 'fw-bold text-primary' : 'text-dark' }}">
+                            <i class="bi bi-arrow-return-left"></i> Return Requests
+                        </a>
+                    </li>
+
+                    <li class="nav-item mb-2">
+                        <a href="{{ route('admin.subscribers.index') }}"
+                            class="nav-link {{ request()->routeIs('admin.subscribers.*') ? 'fw-bold text-primary' : 'text-dark' }}">
+                            <i class="bi bi-envelope-paper"></i> Subscribers
+                        </a>
+                    </li>
+
+                    @if (auth()->user()->hasPermission('manage_roles') || auth()->user()->hasPermission('manage_admins'))
+                        <hr>
+                        <p class="text-muted small px-2 mb-1">System</p>
+                    @endif
+
+                    @if (auth()->user()->hasPermission('manage_roles'))
+                        <li class="nav-item mb-2">
+                            <a href="{{ route('admin.roles.index') }}"
+                                class="nav-link {{ request()->routeIs('admin.roles.*') ? 'fw-bold text-primary' : 'text-dark' }}">
+                                <i class="bi bi-shield-lock"></i> Roles & Permissions
+                            </a>
+                        </li>
+                    @endif
+
+                    @if (auth()->user()->hasPermission('manage_admins'))
+                        <li class="nav-item mb-2">
+                            <a href="{{ route('admin.admin-users.index') }}"
+                                class="nav-link {{ request()->routeIs('admin.admin-users.*') ? 'fw-bold text-primary' : 'text-dark' }}">
+                                <i class="bi bi-person-badge"></i> Admin Users
+                            </a>
+                        </li>
+                    @endif
                 </ul>
             </div>
 
-            <div class="col-md-10 p-4">
+            <div class="col-md-10 offset-md-2 admin-content-area p-4">
                 @if (session('success'))
                     <div class="alert alert-success">{{ session('success') }}</div>
                 @endif

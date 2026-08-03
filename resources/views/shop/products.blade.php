@@ -1,5 +1,6 @@
 @extends('layouts.shop')
-@section('title', 'All Products')
+@section('title', request('search') ? 'Search: ' . request('search') : 'All Products')
+@section('meta_description', 'Browse our full collection of products at the best prices.')
 
 @section('content')
     <div class="row">
