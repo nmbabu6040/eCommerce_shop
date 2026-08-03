@@ -126,6 +126,20 @@
                         </a>
                     </li>
 
+                    <li class="nav-item mb-2">
+                        <a href="{{ route('admin.expenses.index') }}"
+                            class="nav-link {{ request()->routeIs('admin.expenses.*') ? 'fw-bold text-primary' : 'text-dark' }}">
+                            <i class="bi bi-wallet2"></i> Expenses
+                        </a>
+                    </li>
+
+                    <li class="nav-item mb-2">
+                        <a href="{{ route('admin.reports.profit') }}"
+                            class="nav-link {{ request()->routeIs('admin.reports.*') ? 'fw-bold text-primary' : 'text-dark' }}">
+                            <i class="bi bi-graph-up-arrow"></i> Profit Report
+                        </a>
+                    </li>
+
                     @if (auth()->user()->hasPermission('manage_roles') || auth()->user()->hasPermission('manage_admins'))
                         <hr>
                         <p class="text-muted small px-2 mb-1">System</p>

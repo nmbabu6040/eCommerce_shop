@@ -17,17 +17,20 @@ class Product extends Model
         'description',
         'short_description',
         'price',
+        'cost_price',
         'discount_price',
         'stock',
         'sku',
         'thumbnail',
         'is_featured',
         'is_active',
+        'views_count',
     ];
 
     protected $casts = [
         'price' => 'decimal:2',
         'discount_price' => 'decimal:2',
+        'cost_price' => 'decimal:2',
         'is_featured' => 'boolean',
         'is_active' => 'boolean',
     ];

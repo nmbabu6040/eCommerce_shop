@@ -40,6 +40,7 @@ class ProductController extends Controller
             'sku' => 'nullable|string|unique:products,sku',
             'thumbnail' => 'nullable|image|mimes:jpeg,jpg,png,webp|max:2048',
             'is_featured' => 'boolean',
+            'cost_price' => 'nullable|numeric|min:0',
         ]);
 
         $validated['slug'] = Str::slug($validated['name']) . '-' . Str::random(5);
@@ -80,6 +81,7 @@ class ProductController extends Controller
             'description' => 'nullable|string',
             'short_description' => 'nullable|string|max:500',
             'price' => 'required|numeric|min:0',
+            'cost_price' => 'nullable|numeric|min:0',
             'discount_price' => 'nullable|numeric|min:0|lt:price',
             'stock' => 'required|integer|min:0',
             'sku' => 'nullable|string|unique:products,sku,' . $product->id,

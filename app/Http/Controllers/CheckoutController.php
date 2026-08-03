@@ -116,6 +116,7 @@ class CheckoutController extends Controller
                     'product_id' => $item->product_id,
                     'product_name' => $item->product->name,
                     'price' => $item->price,
+                    'cost_price' => $item->product->cost_price,
                     'quantity' => $item->quantity,
                 ]);
 
