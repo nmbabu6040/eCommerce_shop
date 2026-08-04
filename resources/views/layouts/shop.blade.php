@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>@yield('title', \App\Models\Setting::get('site_name', 'MyShop')) — {{ \App\Models\Setting::get('tagline', 'Online Shopping') }}</title>
+    <title>@yield('title', \App\Models\Setting::get('site_name', 'Shopora')) — {{ \App\Models\Setting::get('tagline', 'Online Shopping') }}</title>
     <meta name="description" content="@yield('meta_description', \App\Models\Setting::get('tagline', 'Shop the best products online.'))">
     <meta name="keywords" content="@yield('meta_keywords', 'online shop, ecommerce, buy online')">
     <link rel="canonical" href="{{ url()->current() }}">
@@ -41,7 +41,7 @@
         <div class="container-fluid">
             <a class="navbar-brand d-flex align-items-center gap-2" href="{{ route('home') }}">
                 @if (\App\Models\Setting::get('header_logo'))
-                    <img src="{{ asset('storage/' . \App\Models\Setting::get('header_logo')) }}" height="36">
+                    <img src="{{ asset('storage/' . \App\Models\Setting::get('header_logo')) }}" width="160">
                 @else
                     {{ \App\Models\Setting::get('site_name', 'MyShop') }}
                 @endif
@@ -143,9 +143,9 @@
                 <div class="col-md-4 mb-4">
                     @php $footerLogo = \App\Models\Setting::get('footer_logo') ?: \App\Models\Setting::get('header_logo'); @endphp
                     @if ($footerLogo)
-                        <img src="{{ asset('storage/' . $footerLogo) }}" height="40" class="mb-3">
+                        <img src="{{ asset('storage/' . $footerLogo) }}" width="160" class="mb-3">
                     @else
-                        <h5>{{ \App\Models\Setting::get('site_name', 'MyShop') }}</h5>
+                        <h5>{{ \App\Models\Setting::get('site_name', 'Shopora') }}</h5>
                     @endif
 
                     @if (\App\Models\Setting::get('tagline'))
