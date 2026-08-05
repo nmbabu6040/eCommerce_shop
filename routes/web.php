@@ -32,6 +32,7 @@ use App\Http\Controllers\Admin\SubscriberController as AdminSubscriberController
 use App\Http\Controllers\Admin\ReturnRequestController as AdminReturnRequestController;
 use App\Http\Controllers\Admin\ExpenseController;
 use App\Http\Controllers\Admin\ReportController;
+use App\Http\Controllers\Admin\DocumentController;
 
 Route::middleware(['auth', 'verified'])->group(function () {
 
@@ -187,6 +188,12 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
 
     //admin reports
     Route::get('reports/profit', [ReportController::class, 'profit'])->name('reports.profit');
+
+    //documents
+    Route::get('orders/{order}/invoice', [DocumentController::class, 'invoice'])->name('orders.invoice');
+    Route::get('orders/{order}/challan', [DocumentController::class, 'challan'])->name('orders.challan');
+    Route::get('orders/{order}/receipt', [DocumentController::class, 'receipt'])->name('orders.receipt');
+    Route::get('orders/{order}/return-slip', [DocumentController::class, 'returnSlip'])->name('orders.return-slip');
 });
 
 require __DIR__ . '/auth.php';
